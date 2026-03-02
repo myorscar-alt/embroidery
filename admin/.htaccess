@@ -1,0 +1,10 @@
+# حماية مجلد الأدمن
+
+# تعطيل عرض قائمة الملفات
+Options -Indexes
+
+# حماية الملفات الحساسة
+<FilesMatch "\.(php~|bak|swp|sql)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

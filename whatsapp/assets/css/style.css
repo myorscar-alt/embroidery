@@ -1,0 +1,462 @@
+/* ============================================
+   موقع "رواق الحرير" - The Silk Gallery
+   تصميم فاخر وحصري
+   ============================================ */
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap');
+
+/* CSS Variables */
+:root {
+    --primary-color: #D4AF37;
+    /* Metallic Gold */
+    --primary-dark: #B8860B;
+    /* Dark Goldenrod */
+    --emerald-deep: #064E3B;
+    /* Deep Emerald */
+    --emerald-light: #10B981;
+    /* Vibrant Emerald */
+    --bg-charcoal: #080808;
+    /* Rich Charcoal */
+    --card-glass: rgba(255, 255, 255, 0.03);
+    --border-glass: rgba(212, 175, 55, 0.15);
+    --text-gold: #F3E5AB;
+    /* Soft Parchment Gold */
+    --text-muted: #A1A1AA;
+    --border-radius-lg: 24px;
+    --border-radius-md: 12px;
+    --shadow-glow: 0 0 30px rgba(212, 175, 55, 0.1);
+    --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    direction: rtl;
+    background: var(--bg-charcoal);
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(6, 78, 59, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+    color: #F8FAFC;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.logo-text {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Texture Overlay */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 86c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm28-65c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm23-11c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm-6 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm29 21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM32 34c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm54 20c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zM16 11c0 2.76 2.24 5 5 5s5-2.24 5-5-2.24-5-5-5-5 2.24-5 5zm67 71c0 2.76 2.24 5 5 5s5-2.24 5-5-2.24-5-5-5-5 2.24-5 5zM27 88c0 4.418 3.582 8 8 8s8-3.582 8-8-3.582-8-8-8-8 3.582-8 8zM91 60c0 4.418 3.582 8 8 8s8-3.582 8-8-3.582-8-8-8-8 3.582-8 8zM11 20c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zm60 7c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 38c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4z' fill='%23d4af25' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Header Overhaul */
+.header {
+    background: rgba(8, 8, 8, 0.85);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border-glass);
+    padding: 20px 0;
+}
+
+.logo-icon {
+    font-size: 2.8rem;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+}
+
+.logo-text {
+    font-size: 2.2rem;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #FFF, #D4AF37, #B8860B);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Nav Improvements */
+.nav-link {
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    opacity: 0.7;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    opacity: 1;
+    color: var(--primary-color) !important;
+    background: none;
+}
+
+/* Hero Section */
+.hero {
+    padding: 120px 20px;
+    background: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 4.5rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    font-size: 1.4rem;
+    color: var(--text-muted);
+}
+
+/* Search Section - Floating Glass */
+.search-section {
+    background: var(--card-glass);
+    border: 1px solid var(--border-glass);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(16px);
+    margin-top: -60px;
+    padding: 40px;
+}
+
+.search-input,
+.filter-select {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #FFF !important;
+}
+
+.search-input:focus,
+.filter-select:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+/* Design Card - Glassmorphism */
+.design-card {
+    background: var(--card-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--border-radius-lg);
+    padding: 12px;
+}
+
+.design-card-image {
+    border-radius: 16px;
+    height: 320px;
+}
+
+.design-card-image img {
+    filter: brightness(0.9) contrast(1.1);
+}
+
+.design-card:hover {
+    border-color: var(--primary-color);
+}
+
+.design-card-category {
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--primary-color);
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.design-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.design-card-price {
+    font-family: 'Inter', sans-serif;
+    color: #FFF;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.design-card-price::before {
+    content: '$';
+    font-size: 1rem;
+    color: var(--primary-color);
+}
+
+/* Buttons Overhaul */
+.btn {
+    border-radius: var(--border-radius-md);
+    padding: 16px 28px;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #D4AF37, #B8860B);
+    color: #000;
+    font-weight: 800;
+}
+
+.btn-success {
+    background: #25D366 !important;
+    /* Keep WhatsApp green for recognition */
+    font-weight: 800;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.2);
+}
+
+.btn-success:hover {
+    box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border-color: var(--border-glass);
+    color: #FFF;
+}
+
+.btn-outline:hover {
+    background: var(--border-glass);
+    border-color: var(--primary-color);
+}
+
+/* Design Detail Page Overhaul */
+.design-detail-image {
+    border: 1px solid var(--border-glass);
+    padding: 10px;
+    background: var(--card-glass);
+}
+
+.design-detail-info h1 {
+    font-size: 3.5rem;
+    background: linear-gradient(135deg, #FFF, #D4AF37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.design-detail-category {
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--primary-color);
+    border: 1px solid var(--border-glass);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+.design-detail-specs {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-glass);
+}
+
+.spec-icon {
+    background: rgba(212, 175, 55, 0.05);
+    color: var(--primary-color);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.spec-value {
+    color: #FFF;
+}
+
+.design-detail-price {
+    color: #FFF;
+    font-size: 3rem;
+}
+
+.design-detail-price::before {
+    content: '$';
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-right: 5px;
+}
+
+/* Footer Overhaul */
+.footer {
+    background: #050505;
+    border-top: 1px solid var(--border-glass);
+    padding: 80px 20px;
+}
+
+.footer-logo {
+    font-size: 3.5rem;
+    filter: grayscale(1) brightness(2);
+    opacity: 0.5;
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+}
+
+.footer p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Badge */
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-new {
+    background: var(--accent-color);
+    color: white;
+}
+
+.badge-popular {
+    background: var(--secondary-color);
+    color: white;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+.pagination a,
+.pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: var(--border-radius);
+    background: var(--card-bg);
+    color: var(--text-light);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.pagination a:hover {
+    background: var(--primary-color);
+}
+
+.pagination .active {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .designs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .design-detail-info h1 {
+        font-size: 1.8rem;
+    }
+
+    .specs-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* Print Styles */
+@media print {
+
+    .header,
+    .footer,
+    .design-card-actions,
+    .design-detail-actions {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+}

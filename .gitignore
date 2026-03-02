@@ -1,0 +1,18 @@
+# Database configuration
+config.php
+whatsapp/config.php
+
+# IDEs
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# Uploads
+uploads/
+whatsapp/uploads/
+
+# Other
+*.log
